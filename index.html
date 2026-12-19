@@ -42,7 +42,8 @@
   .need-box{text-align:right}
   .need-box .big{font-size:1.7rem}
   .need-box .sub{font-size:.85rem;color:#c4d8e4;font-weight:600}
-  .bar-actions{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+  .bar-actions{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+  .level-badge{margin-right:auto;background:rgba(242,182,60,.16);color:var(--gold);border:1px solid rgba(242,182,60,.45);border-radius:999px;padding:5px 13px;font-weight:700;font-size:.85rem;letter-spacing:.02em;white-space:nowrap}
   .icon-btn{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.09);
     color:#eaf3f8;border:1px solid rgba(255,255,255,.22);border-radius:999px;
     padding:6px 14px;font-weight:600;font-size:.88rem;min-height:2.5rem}
@@ -79,7 +80,7 @@
   .overlay.center{align-items:center;justify-content:center;background:rgba(4,12,22,.45)}
   .card{background:rgba(9,22,37,.92);backdrop-filter:blur(8px);color:#eef5f8;
     border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px 20px;
-    max-width:440px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+    max-width:470px;width:100%;max-height:100%;overflow-y:auto;box-shadow:0 20px 50px rgba(0,0,0,.5)}
   .card h1,.card h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;margin:0;
     font-size:2.1rem;line-height:1.02;letter-spacing:.01em}
   .card h1 .gold,.card h2 .gold{color:var(--gold)}
@@ -105,6 +106,38 @@
   .result-stats div{background:rgba(255,255,255,.07);border-radius:12px;padding:9px 4px}
   .result-stats b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:1.55rem;line-height:1}
   .result-stats span{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#9fc0d4;font-weight:600}
+
+  #startOverlay .card{padding:14px 18px;max-width:500px}
+  #startOverlay .card h1{font-size:1.8rem}
+  #startOverlay .card p{margin-top:6px;font-size:.92rem}
+  #startOverlay .seg-row{margin-top:9px;align-items:center}
+  #startOverlay .seg-label{width:auto;margin-top:0}
+  #startOverlay .seg button{min-height:2.3rem;padding:4px 13px}
+  #startOverlay .cta{margin-top:11px;padding:10px 24px;min-height:2.9rem}
+  .level-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}
+  .level-btn{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#eaf3f8;
+    border-radius:12px;padding:5px 3px 4px;min-height:3rem;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:1px;line-height:1.1}
+  .level-btn .lv-num{font-family:"Barlow Condensed",sans-serif;font-size:1.15rem;font-weight:700}
+  .level-btn .lv-name{font-size:.62rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+    color:#9fc0d4;text-align:center}
+  .level-btn .lv-stars{font-size:.68rem;color:var(--gold);letter-spacing:.14em;min-height:.85em}
+  .level-btn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+  .level-btn[aria-pressed="true"] .lv-name{color:#6b4d08}
+  .level-btn[aria-pressed="true"] .lv-stars{color:var(--gold-ink)}
+  .level-btn:disabled{opacity:.38;cursor:not-allowed}
+  .level-btn:not(:disabled):hover{border-color:rgba(242,182,60,.7)}
+  .setup-info{margin-top:6px;font-size:.86rem;color:#c9dae5;line-height:1.4}
+  .setup-info b{color:var(--gold)}
+  .result-stars{font-size:1.9rem;letter-spacing:.3em;color:var(--gold);margin-top:10px;line-height:1}
+  .result-stars .off{color:rgba(255,255,255,.25)}
+  .progress-dots{display:flex;gap:6px;margin:4px 0 8px}
+  .progress-dots span{flex:1;height:8px;border-radius:999px;background:var(--panel-2);
+    border:1px solid var(--line)}
+  .progress-dots span.done{background:var(--gold);border-color:var(--gold)}
+  .progress-dots span.current{background:var(--teal);border-color:var(--teal)}
+  .progress-text{margin:0;color:var(--muted);font-size:.92rem;line-height:1.45}
+  .progress-text b{color:var(--ink)}
 
   /* ---------- shot buttons ---------- */
   .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
@@ -167,6 +200,8 @@
     .overlay.center{background:var(--navy)}
     .overlay .card{max-width:none;border:0;border-radius:0;box-shadow:none}
     .card{padding:14px 16px}
+    #startOverlay .card{padding:14px 16px}
+    #startOverlay .card h1{font-size:1.55rem}
     .card h1,.card h2{font-size:1.65rem}
     .card p{font-size:.9rem}
     .shots{gap:7px}
@@ -201,6 +236,7 @@
       <div class="sub" id="rrrVal"></div>
     </div>
     <div class="bar-actions">
+      <span class="level-badge" id="levelBadge">Level 1 · Medium</span>
       <button class="icon-btn" id="pauseBtn" hidden>
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="4" height="12" rx="1"/><rect x="9.5" y="2" width="4" height="12" rx="1"/></svg>
         <span id="pauseLbl">Pause</span>
@@ -227,18 +263,41 @@
             <h1 id="startTitle">Chase <span class="gold" id="startTarget">32</span> off 12 balls</h1>
             <p id="startBlurb">Time your shot as the ball reaches the crease. Play it to the side the ball is on, leave the wides, and don't lose your wickets.</p>
             <div class="seg-row">
-              <span class="seg-label">Mode</span>
-              <div class="seg" role="group" aria-label="Game mode">
-                <button type="button" data-mode="chase" aria-pressed="true">Run chase</button>
-                <button type="button" data-mode="attack" aria-pressed="false">Score attack</button>
-              </div>
-              <span class="seg-label">Match length</span>
-              <div class="seg" role="group" aria-label="Match length">
-                <button type="button" data-overs="1" aria-pressed="false">1 over</button>
-                <button type="button" data-overs="2" aria-pressed="true">2 overs</button>
-                <button type="button" data-overs="5" aria-pressed="false">5 overs</button>
+              <span class="seg-label">Play</span>
+              <div class="seg" role="group" aria-label="Play type">
+                <button type="button" data-play="level" aria-pressed="true">Levels</button>
+                <button type="button" data-play="free" aria-pressed="false">Free play</button>
               </div>
             </div>
+            <div id="levelPanel">
+              <div class="seg-row"><span class="seg-label">Level — win to unlock the next</span></div>
+              <div class="level-grid" id="levelGrid" role="group" aria-label="Choose a level"></div>
+              <p class="setup-info" id="levelInfo"></p>
+            </div>
+            <div id="freePanel" hidden>
+              <div class="seg-row">
+                <span class="seg-label">Mode</span>
+                <div class="seg" role="group" aria-label="Game mode">
+                  <button type="button" data-mode="chase" aria-pressed="true">Run chase</button>
+                  <button type="button" data-mode="attack" aria-pressed="false">Score attack</button>
+                </div>
+                <span class="seg-label">Match length</span>
+                <div class="seg" role="group" aria-label="Match length">
+                  <button type="button" data-overs="1" aria-pressed="false">1 over</button>
+                  <button type="button" data-overs="2" aria-pressed="true">2 overs</button>
+                  <button type="button" data-overs="5" aria-pressed="false">5 overs</button>
+                </div>
+              </div>
+            </div>
+            <div class="seg-row">
+              <span class="seg-label">Difficulty</span>
+              <div class="seg" role="group" aria-label="Difficulty">
+                <button type="button" data-diff="easy" aria-pressed="false">Easy</button>
+                <button type="button" data-diff="medium" aria-pressed="true">Medium</button>
+                <button type="button" data-diff="hard" aria-pressed="false">Hard</button>
+              </div>
+            </div>
+            <p class="setup-info" id="diffInfo"></p>
             <button class="cta" id="startBtn">Start innings
               <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
             </button>
@@ -250,12 +309,14 @@
           <div class="card">
             <h2 id="resultTitle">You win!</h2>
             <p id="resultBlurb"></p>
+            <div class="result-stars" id="resultStars" aria-label=""></div>
             <div class="result-stats">
               <div><b id="stRuns">0</b><span>Runs</span></div>
               <div><b id="stFours">0</b><span>Fours</span></div>
               <div><b id="stSixes">0</b><span>Sixes</span></div>
               <div><b id="stSR">0</b><span>Strike rate</span></div>
             </div>
+            <button class="cta" id="nextBtn" hidden>Next level</button>
             <button class="cta" id="againBtn">Play again</button>
             <button class="ghost" id="changeBtn">Change setup</button>
           </div>
@@ -282,6 +343,11 @@
 
     <!-- Sidebar -->
     <aside class="side">
+      <section class="panel" aria-label="Level progress">
+        <h2 id="progressTitle">Level 1 of 8</h2>
+        <div class="progress-dots" id="progressDots" aria-hidden="true"></div>
+        <p class="progress-text" id="progressText"></p>
+      </section>
       <section class="panel" aria-label="Ball by ball">
         <h2>This innings</h2>
         <div class="balls" id="balls"><span class="balls-empty">No balls bowled yet.</span></div>
@@ -295,6 +361,7 @@
       <section class="panel" aria-label="How to play">
         <h2>How to play</h2>
         <ol class="how">
+          <li><b>Levels:</b> beat each chase to unlock the next — bowling gets faster, swings more, and targets grow. <b>Difficulty</b> (Easy/Medium/Hard) scales pace, timing and target in both Levels and Free play.</li>
           <li>The bowler varies pace, line and length — watch the ball all the way in.</li>
           <li>Tap a shot <b>as the ball reaches the crease</b>. Earlier or later costs you runs, and a big miss can cost a wicket.</li>
           <li>Match the shot to the line: balls on the left go to the <b>leg side</b>, balls on the right to the <b>off side</b>.</li>
@@ -323,7 +390,11 @@ var scoreVal=$("scoreVal"), oversVal=$("oversVal"), targetVal=$("targetVal"), ta
     startOverlay=$("startOverlay"), resultOverlay=$("resultOverlay"),
     startTitle=$("startTitle"), startBlurb=$("startBlurb"),
     pauseBtn=$("pauseBtn"), pauseLbl=$("pauseLbl"), restartBtn=$("restartBtn"),
-    liveRegion=$("liveRegion"), hintEl=$("hint");
+    liveRegion=$("liveRegion"), hintEl=$("hint"), levelBadge=$("levelBadge"),
+    levelGrid=$("levelGrid"), levelInfo=$("levelInfo"), diffInfo=$("diffInfo"),
+    levelPanel=$("levelPanel"), freePanel=$("freePanel"), startBtn=$("startBtn"),
+    nextBtn=$("nextBtn"), againBtn=$("againBtn"), resultStars=$("resultStars"),
+    progressTitle=$("progressTitle"), progressDots=$("progressDots"), progressText=$("progressText");
 var shotBtns = Array.prototype.slice.call(document.querySelectorAll(".shot"));
 
 /* ============================== Sound ============================== */
@@ -390,8 +461,42 @@ $("soundBtn").addEventListener("click",function(){
 var WICKETS_FOR = {1:3, 2:4, 5:6};
 var TARGET_RANGE = {1:[14,18], 2:[28,34], 5:[64,76]};
 
-var settings = { mode:"chase", overs:2 };
+var LEVELS = [
+  {name:"Village Green", target:16, balls:12, wickets:5, pace:0.88, swing:0.35, wide:0.14, slower:0.08,
+   trait:"Gentle pace and straight balls — learn the timing."},
+  {name:"Street League", target:22, balls:12, wickets:4, pace:0.95, swing:0.5, wide:0.12, slower:0.10,
+   trait:"A touch quicker, and the bowler starts mixing up the line."},
+  {name:"Club Night", target:28, balls:12, wickets:4, pace:1.0, swing:0.65, wide:0.11, slower:0.14,
+   trait:"Slower balls join the attack. Watch the pace, not just the line."},
+  {name:"County Trial", target:34, balls:12, wickets:3, pace:1.07, swing:0.8, wide:0.10, slower:0.16,
+   trait:"Real pace now, and only three wickets to play with."},
+  {name:"Floodlit Cup", target:44, balls:18, wickets:4, pace:1.12, swing:0.95, wide:0.09, slower:0.18,
+   trait:"Three overs under lights. The ball starts to swing."},
+  {name:"Semi-Final", target:54, balls:18, wickets:3, pace:1.18, swing:1.1, wide:0.08, slower:0.20,
+   trait:"Fast, swinging, and disguised slower balls. No freebies."},
+  {name:"The Final", target:66, balls:24, wickets:4, pace:1.24, swing:1.25, wide:0.07, slower:0.22,
+   trait:"Four overs against the best attack yet. Hold your nerve."},
+  {name:"World Final", target:80, balls:24, wickets:3, pace:1.32, swing:1.4, wide:0.06, slower:0.24,
+   trait:"The fastest bowling in the game. Chase this and you're a champion."}
+];
+var DIFFICULTY = {
+  easy:  {label:"Easy",   travel:1.18, window:1.35, targetMul:0.85, wicketMul:0.6,
+          desc:"<b>Easy:</b> slower bowling, a bigger timing window, a smaller target, and mistimed shots rarely get you out."},
+  medium:{label:"Medium", travel:1.0,  window:1.0,  targetMul:1.0,  wicketMul:1.0,
+          desc:"<b>Medium:</b> the standard game — fair pace, fair target, mistakes punished."},
+  hard:  {label:"Hard",   travel:0.85, window:0.75, targetMul:1.15, wicketMul:1.3,
+          desc:"<b>Hard:</b> quicker bowling, a tight timing window, a bigger target, and mistimed shots usually get you out."}
+};
+
+var settings = { mode:"chase", overs:2, playType:"level", level:1, difficulty:"medium" };
 var target = 32;
+var baseTarget = 32;              // unscaled free-play target
+var unlockedLevel = 1;            // highest level available this session
+var levelStars = {};              // level number -> best stars (1-3) this session
+
+function diff(){ return DIFFICULTY[settings.difficulty]; }
+function isLevelMode(){ return settings.playType==="level"; }
+function curLevel(){ return LEVELS[settings.level-1]; }
 
 var G = null;               // match state, null before first match
 var phase = "setup";        // setup | runup | live | flight | between | ended
@@ -406,12 +511,19 @@ var particles = [];
 var bailsOff = false;
 var lastCommentIdx = -1;
 
+function computeTarget(){
+  target = isLevelMode()
+    ? Math.round(curLevel().target * diff().targetMul)
+    : Math.round(baseTarget * diff().targetMul);
+}
 function newTarget(){
   var r = TARGET_RANGE[settings.overs];
-  target = r[0] + Math.floor(Math.random()*(r[1]-r[0]+1));
+  baseTarget = r[0] + Math.floor(Math.random()*(r[1]-r[0]+1));
+  computeTarget();
 }
-function totalBalls(){ return settings.overs*6; }
-function wicketsAllowed(){ return WICKETS_FOR[settings.overs]; }
+function totalBalls(){ return isLevelMode() ? curLevel().balls : settings.overs*6; }
+function wicketsAllowed(){ return isLevelMode() ? curLevel().wickets : WICKETS_FOR[settings.overs]; }
+function effectiveMode(){ return isLevelMode() ? "chase" : settings.mode; }
 
 function freshMatch(){
   return { runs:0, wkts:0, balls:0, fours:0, sixes:0, perfects:0, history:[], over:false };
@@ -422,8 +534,8 @@ function oversText(balls){ return Math.floor(balls/6)+"."+(balls%6); }
 function updateScoreboard(){
   var g = G || {runs:0,wkts:0,balls:0};
   scoreVal.textContent = g.runs+"/"+g.wkts;
-  oversVal.textContent = oversText(g.balls)+" of "+settings.overs+" overs · "+(wicketsAllowed()-g.wkts)+" wkts left";
-  if(settings.mode==="chase"){
+  oversVal.textContent = oversText(g.balls)+" of "+(totalBalls()/6)+" overs · "+(wicketsAllowed()-g.wkts)+" wkts left";
+  if(effectiveMode()==="chase"){
     targetLbl.textContent="Target"; targetVal.textContent=target;
     needLbl.textContent="To win";
     var need = Math.max(0,target-g.runs), ballsLeft = totalBalls()-g.balls;
@@ -436,6 +548,11 @@ function updateScoreboard(){
     needVal.textContent = (G&&G.over) ? "—" : String(totalBalls()-g.balls);
     rrrVal.textContent = g.balls ? "Scoring "+(g.runs/(g.balls/6)).toFixed(1)+" / over" : "";
   }
+}
+function updateBadge(){
+  levelBadge.textContent = isLevelMode()
+    ? "Level "+settings.level+" · "+curLevel().name+" · "+diff().label
+    : "Free play · "+diff().label;
 }
 function renderBalls(){
   ballsEl.innerHTML="";
@@ -502,16 +619,89 @@ function setShotsEnabled(on){
 }
 
 /* ============================== Setup UI ============================== */
+function renderLevelGrid(){
+  levelGrid.innerHTML="";
+  LEVELS.forEach(function(lv,i){
+    var n=i+1, locked=n>unlockedLevel, stars=levelStars[n]||0;
+    var b=document.createElement("button");
+    b.type="button"; b.className="level-btn"; b.disabled=locked;
+    b.setAttribute("aria-pressed",String(n===settings.level));
+    b.setAttribute("aria-label","Level "+n+", "+lv.name+(locked?", locked. Win level "+(n-1)+" to unlock."
+      : stars?", completed with "+stars+" star"+(stars===1?"":"s")+".":""));
+    b.innerHTML='<span class="lv-num">'+(locked?"\u2013":n)+'</span>'+
+      '<span class="lv-name">'+(locked?"Locked":lv.name)+'</span>'+
+      '<span class="lv-stars">'+(stars?"\u2605".repeat(stars):"")+'</span>';
+    b.addEventListener("click",function(){
+      settings.level=n; computeTarget(); refreshSetupText();
+    });
+    levelGrid.appendChild(b);
+  });
+}
+function updateProgress(){
+  progressDots.innerHTML="";
+  LEVELS.forEach(function(lv,i){
+    var n=i+1, d=document.createElement("span");
+    if(levelStars[n]) d.className="done";
+    else if(isLevelMode() && n===settings.level) d.className="current";
+    progressDots.appendChild(d);
+  });
+  var done=Object.keys(levelStars).length;
+  if(isLevelMode()){
+    progressTitle.textContent="Level "+settings.level+" of "+LEVELS.length+" — "+curLevel().name;
+    progressText.innerHTML = done===LEVELS.length
+      ? "<b>All "+LEVELS.length+" levels beaten.</b> Replay any level on Hard for a sterner test."
+      : "Chase <b>"+target+" off "+totalBalls()+" balls</b> with "+wicketsAllowed()+
+        " wickets on <b>"+diff().label+"</b>. Win to unlock Level "+
+        Math.min(LEVELS.length,settings.level+1)+".";
+  }else{
+    progressTitle.textContent="Free play";
+    progressText.innerHTML="Levels beaten: <b>"+done+" of "+LEVELS.length+"</b>. "+
+      "Switch to Levels on the setup card to keep climbing.";
+  }
+}
 function refreshSetupText(){
-  if(settings.mode==="chase"){
+  levelPanel.hidden=!isLevelMode();
+  freePanel.hidden=isLevelMode();
+  diffInfo.innerHTML=diff().desc;
+  if(isLevelMode()){
+    var lv=curLevel();
+    startTitle.innerHTML="Level "+settings.level+": "+lv.name+
+      ' — chase <span class="gold">'+target+'</span> off '+totalBalls()+' balls';
+    startBlurb.textContent=lv.trait+" You have "+wicketsAllowed()+" wickets on "+diff().label+".";
+    levelInfo.innerHTML="Target <b>"+target+"</b> · "+totalBalls()+" balls · "+
+      wicketsAllowed()+" wickets"+(levelStars[settings.level]
+        ? " · best: "+"\u2605".repeat(levelStars[settings.level]) : "");
+    startBtn.firstChild.textContent="Start Level "+settings.level+" ";
+  }else if(settings.mode==="chase"){
     startTitle.innerHTML='Chase <span class="gold">'+target+'</span> off '+totalBalls()+' balls';
     startBlurb.textContent="You have "+wicketsAllowed()+" wickets. Time your shot as the ball reaches the crease, play it to the side the ball is on, and leave the wides.";
+    startBtn.firstChild.textContent="Start innings ";
   }else{
     startTitle.innerHTML='Score as many as you <span class="gold">can</span>';
     startBlurb.textContent=totalBalls()+" balls, "+wicketsAllowed()+" wickets. Swing hard, find the boundary, and set the biggest total you can.";
+    startBtn.firstChild.textContent="Start innings ";
   }
+  renderLevelGrid();
+  updateProgress();
+  updateBadge();
   updateScoreboard();
 }
+document.querySelectorAll("[data-play]").forEach(function(b){
+  b.addEventListener("click",function(){
+    settings.playType=b.getAttribute("data-play");
+    document.querySelectorAll("[data-play]").forEach(function(x){
+      x.setAttribute("aria-pressed",String(x===b)); });
+    computeTarget(); refreshSetupText();
+  });
+});
+document.querySelectorAll("[data-diff]").forEach(function(b){
+  b.addEventListener("click",function(){
+    settings.difficulty=b.getAttribute("data-diff");
+    document.querySelectorAll("[data-diff]").forEach(function(x){
+      x.setAttribute("aria-pressed",String(x===b)); });
+    computeTarget(); refreshSetupText();
+  });
+});
 document.querySelectorAll("[data-mode]").forEach(function(b){
   b.addEventListener("click",function(){
     settings.mode=b.getAttribute("data-mode");
@@ -537,9 +727,13 @@ function startMatch(){
   pauseBtn.hidden=false; restartBtn.hidden=false;
   paused=false; pauseLbl.textContent="Pause";
   feedEl.innerHTML="";
-  commentate(settings.mode==="chase"
-    ? "Here we go — "+target+" needed off "+totalBalls()+" balls. The bowler marks out his run."
-    : "Score attack under way — "+totalBalls()+" balls to make it count.");
+  commentate(isLevelMode()
+    ? "Level "+settings.level+": "+curLevel().name+" ("+diff().label+"). "+target+" needed off "+
+      totalBalls()+" balls. "+curLevel().trait
+    : effectiveMode()==="chase"
+    ? "Here we go — "+target+" needed off "+totalBalls()+" balls on "+diff().label+". The bowler marks out his run."
+    : "Score attack under way on "+diff().label+" — "+totalBalls()+" balls to make it count.");
+  updateProgress(); updateBadge();
   hintEl.textContent="Watch the ball in, then tap your shot as it reaches the gold crease.";
   renderBalls(); updateScoreboard();
   beginRunup();
@@ -551,10 +745,16 @@ function beginRunup(){
 }
 function makeDelivery(){
   var progress = G ? G.balls/totalBalls() : 0;
+  var lv = isLevelMode() ? curLevel() : null;
   var travel = 1080 - progress*260 + (Math.random()*140-70);   // gets quicker
-  var slower = Math.random()<0.14;
-  if(slower) travel += 240;                                     // slower ball
-  var wide = Math.random()<0.11;
+  if(lv) travel /= lv.pace;                                     // higher levels bowl faster
+  travel *= diff().travel;                                      // difficulty pace
+  var slower = Math.random() < (lv ? lv.slower : 0.14);
+  if(slower) travel += 240*diff().travel;                       // slower ball
+  var wideChance = lv ? lv.wide : 0.11;
+  if(settings.difficulty==="easy") wideChance += 0.03;
+  if(settings.difficulty==="hard") wideChance = Math.max(0.03, wideChance-0.03);
+  var wide = Math.random() < wideChance;
   var line;
   if(wide){ line = (Math.random()<0.5?-1:1)*(0.95+Math.random()*0.35); }
   else{
@@ -563,10 +763,11 @@ function makeDelivery(){
          : r<0.67 ? (Math.random()*0.5-0.25)
          : (0.35+Math.random()*0.45);
   }
+  var swingAmt = lv ? lv.swing : 1;
   return {
-    travel:Math.max(680,travel), line:line, wide:wide, slower:slower,
+    travel:Math.max(540,travel), line:line, wide:wide, slower:slower,
     bounceAt:0.55+Math.random()*0.25,           // fraction of journey where it pitches
-    swing:(Math.random()*0.5-0.25)
+    swing:(Math.random()*0.5-0.25)*swingAmt
   };
 }
 function expectedDir(){
@@ -583,12 +784,13 @@ function resolveShot(dir){
   swingT=0; swingDir = dir==="block" ? 0 : dir;
   shotTaken=true;
 
+  var win = diff().window;
   if(dir==="block"){
-    if(absErr<=260){
-      showTiming(absErr<110?"Solid block":"Blocked","");
-      var r = absErr<110 && Math.random()<0.35 ? 1 : 0;
+    if(absErr<=260*win){
+      showTiming(absErr<110*win?"Solid block":"Blocked","");
+      var r = absErr<110*win && Math.random()<0.35 ? 1 : 0;
       finishBall({runs:r, wicket:false, kind:r?"runs":"block",
-        timing:absErr<110?"Solid block":"Blocked", timingCls:""});
+        timing:absErr<110*win?"Solid block":"Blocked", timingCls:""});
       batSound(0.15);
     }else{
       missBall(err,"block");
@@ -599,21 +801,21 @@ function resolveShot(dir){
   var dirGap = Math.abs(dir-expectedDir());     // 0 match, 1 adjacent, 2 opposite
   var eff = absErr + dirGap*95;
 
-  if(absErr>360 || eff>430){ missBall(err,dir); return; }
+  if(absErr>360*win || eff>430*win){ missBall(err,dir); return; }
 
   var timing, timingCls="";
-  if(eff<75){ timing="Perfect timing!"; timingCls="perfect"; G.perfects++; }
-  else if(eff<150) timing="Great contact";
-  else if(eff<235) timing = err<0 ? "A touch early" : "A touch late";
+  if(eff<75*win){ timing="Perfect timing!"; timingCls="perfect"; G.perfects++; }
+  else if(eff<150*win) timing="Great contact";
+  else if(eff<235*win) timing = err<0 ? "A touch early" : "A touch late";
   else { timing = err<0 ? "Too early" : "Too late"; timingCls="bad"; }
   showTiming(timing,timingCls);
 
   var roll=Math.random(), runs, wicket=false, kind;
-  if(eff<75){            runs = roll<0.5?6:4; }
-  else if(eff<150){      runs = roll<0.18?6 : roll<0.78?4 : 2; }
-  else if(eff<235){      runs = roll<0.22?4 : roll<0.55?2 : roll<0.9?1 : 0; }
+  if(eff<75*win){        runs = roll<0.5?6:4; }
+  else if(eff<150*win){  runs = roll<0.18?6 : roll<0.78?4 : 2; }
+  else if(eff<235*win){  runs = roll<0.22?4 : roll<0.55?2 : roll<0.9?1 : 0; }
   else{                  // mistimed: dot, single, or out
-    if(roll<0.30){ wicket=true; kind = err<0?"caught":"edge"; runs=0; }
+    if(roll<Math.min(0.55,0.30*diff().wicketMul)){ wicket=true; kind = err<0?"caught":"edge"; runs=0; }
     else runs = roll<0.62?0:1;
   }
   if(!wicket) kind = runs===6?"six":runs===4?"four":runs>0?"runs":"dot";
@@ -623,11 +825,12 @@ function resolveShot(dir){
   finishBall({runs:runs, wicket:wicket, kind:kind, dir:dir, err:err});
 }
 function missBall(err,dir){
-  showTiming(err<-360?"Way too early":err>360?"Way too late":"Missed it","bad");
+  var win2 = diff().window;
+  showTiming(err<-360*win2?"Way too early":err>360*win2?"Way too late":"Missed it","bad");
   var onStumps = Math.abs(delivery.line)<0.42;
-  if(onStumps && Math.random()<0.85){
+  if(onStumps && Math.random()<Math.min(0.97,0.85*diff().wicketMul)){
     finishBall({runs:0, wicket:true, kind:"bowled", dir:dir, err:err});
-  }else if(!delivery.wide && Math.random()<0.16){
+  }else if(!delivery.wide && Math.random()<0.16*diff().wicketMul){
     finishBall({runs:0, wicket:true, kind:"edge", dir:dir, err:err});
   }else{
     finishBall({runs:0, wicket:false, kind:"dot", dir:dir, err:err});
@@ -670,7 +873,7 @@ function applyOutcome(){
   commentate(pick(LINES[o.kind]||LINES.dot));
   renderBalls(); updateScoreboard();
 
-  var chaseDone = settings.mode==="chase" && G.runs>=target;
+  var chaseDone = effectiveMode()==="chase" && G.runs>=target;
   var allOut = G.wkts>=wicketsAllowed();
   var ballsDone = G.balls>=totalBalls();
   if(chaseDone || allOut || ballsDone){ endMatch(); }
@@ -681,19 +884,46 @@ function endMatch(){
   setShotsEnabled(false); pauseBtn.hidden=true;
   updateScoreboard();
   var title, blurb;
-  if(settings.mode==="chase"){
+  nextBtn.hidden=true; resultStars.innerHTML=""; resultStars.setAttribute("aria-label","");
+  againBtn.textContent="Play again";
+  if(effectiveMode()==="chase"){
     if(G.runs>=target){
       var ballsLeft=totalBalls()-G.balls, wktsLeft=wicketsAllowed()-G.wkts;
-      title='You win! <span class="gold">Target chased.</span>';
-      blurb="Target chased down with "+ballsLeft+" ball"+(ballsLeft===1?"":"s")+" and "+
-            wktsLeft+" wicket"+(wktsLeft===1?"":"s")+" to spare. The crowd goes wild!";
       crowdSound(true); cheerT=3000; if(!REDUCED) confetti(140);
+      if(isLevelMode()){
+        var stars=1+(wktsLeft>=2?1:0)+(ballsLeft>=3?1:0);
+        levelStars[settings.level]=Math.max(levelStars[settings.level]||0,stars);
+        var isFinal=settings.level>=LEVELS.length;
+        if(!isFinal) unlockedLevel=Math.max(unlockedLevel,settings.level+1);
+        resultStars.innerHTML="\u2605".repeat(stars)+
+          '<span class="off">'+"\u2605".repeat(3-stars)+"</span>";
+        resultStars.setAttribute("aria-label",stars+" out of 3 stars");
+        title=isFinal
+          ? 'Champions! <span class="gold">World Final won.</span>'
+          : 'Level '+settings.level+' complete! <span class="gold">'+curLevel().name+' beaten.</span>';
+        blurb="Chased "+target+" with "+ballsLeft+" ball"+(ballsLeft===1?"":"s")+" and "+
+          wktsLeft+" wicket"+(wktsLeft===1?"":"s")+" to spare on "+diff().label+". "+
+          (isFinal ? "You've beaten all "+LEVELS.length+" levels — try the climb again on Hard."
+                   : "Level "+(settings.level+1)+": "+LEVELS[settings.level].name+" is unlocked.");
+        nextBtn.hidden=isFinal;
+        if(!isFinal) nextBtn.textContent="Next: Level "+(settings.level+1);
+        againBtn.textContent="Replay level";
+        renderLevelGrid(); updateProgress();
+      }else{
+        title='You win! <span class="gold">Target chased.</span>';
+        blurb="Target chased down with "+ballsLeft+" ball"+(ballsLeft===1?"":"s")+" and "+
+              wktsLeft+" wicket"+(wktsLeft===1?"":"s")+" to spare. The crowd goes wild!";
+      }
     }else if(G.runs===target-1){
       title="So close — scores level!";
       blurb="You finished on "+G.runs+"/"+G.wkts+", one short of the target. A tie, and what a finish.";
+      if(isLevelMode()) againBtn.textContent="Retry Level "+settings.level;
     }else{
-      title="Target missed";
-      blurb="You finished on "+G.runs+"/"+G.wkts+", "+(target-G.runs)+" short of "+target+". The bowlers take this one.";
+      title=isLevelMode() ? "Level "+settings.level+" not beaten" : "Target missed";
+      blurb="You finished on "+G.runs+"/"+G.wkts+", "+(target-G.runs)+" short of "+target+
+        (isLevelMode() ? " at "+curLevel().name+" on "+diff().label+". Drop a difficulty or run it back."
+                       : ". The bowlers take this one.");
+      if(isLevelMode()) againBtn.textContent="Retry Level "+settings.level;
     }
   }else{
     title='You scored <span class="gold">'+G.runs+'</span>';
@@ -737,15 +967,23 @@ document.addEventListener("keydown",function(e){
     e.preventDefault(); playShot(0);
   }
 });
-$("startBtn").addEventListener("click",startMatch);
-$("againBtn").addEventListener("click",function(){ newTarget(); startMatch(); });
+startBtn.addEventListener("click",startMatch);
+againBtn.addEventListener("click",function(){
+  if(!isLevelMode()) newTarget(); else computeTarget();
+  startMatch();
+});
+nextBtn.addEventListener("click",function(){
+  if(settings.level<LEVELS.length) settings.level++;
+  computeTarget(); refreshSetupText(); startMatch();
+});
 $("changeBtn").addEventListener("click",function(){
   resultOverlay.hidden=true; G=null; phase="setup"; phaseT=0;
-  newTarget(); refreshSetupText(); renderBalls();
+  if(!isLevelMode()) newTarget(); else computeTarget();
+  refreshSetupText(); renderBalls();
   startOverlay.hidden=false; restartBtn.hidden=true;
   hintEl.textContent="Pick a shot as the ball arrives — gold crease means perfect timing. Leave balls that swing wide.";
 });
-restartBtn.addEventListener("click",function(){ newTarget(); startMatch(); });
+restartBtn.addEventListener("click",function(){ if(!isLevelMode()) newTarget(); else computeTarget(); startMatch(); });
 pauseBtn.addEventListener("click",function(){
   paused=!paused;
   pauseLbl.textContent=paused?"Resume":"Pause";
@@ -968,7 +1206,7 @@ function draw(now){
   /* hit-zone glow */
   if(phase==="live" && delivery){
     var err=Math.abs(phaseT-delivery.travel);
-    var inWindow=err<150, near=phaseT>delivery.travel-420;
+    var inWindow=err<150*diff().window, near=phaseT>delivery.travel-420;
     if(near){
       ctx.strokeStyle=inWindow?"rgba(242,182,60,.95)":"rgba(255,255,255,.35)";
       ctx.lineWidth=inWindow?4:2.5;
@@ -1098,7 +1336,7 @@ function frame(ts){
     if(shakeT>0) shakeT-=dt;
     updateParticles(dt);
     if(phase==="runup" && phaseT>=900){ phase="live"; phaseT=0; }
-    else if(phase==="live" && delivery && phaseT>=delivery.travel+190 && !shotTaken){
+    else if(phase==="live" && delivery && phaseT>=delivery.travel+190*diff().window && !shotTaken){
       resolveNoShot();
     }
     else if(phase==="flight" && phaseT>=1050){ applyOutcome(); }
